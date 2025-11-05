@@ -1,4 +1,3 @@
-SELECT * FROM [Restaurant_and_Food_Establishment_Inspections_(10_2016 to_1_2024)]
 --------------------------------------------------------------------------------------------------------------------------
 
 --Total Inspection and Complaint Percentage
@@ -120,11 +119,3 @@ FROM ViolationCTE
 GROUP BY LEFT(DateConverted,7)
 ORDER BY MonthYear 
 
---------------------------------------------------------------------------------------------------------------------------
-
---Create View
-
-CREATE VIEW Total_Inspection_and_Complaint AS 
-SELECT COUNT(*) AS Total_Inspections, SUM(CASE WHEN Inspection_Type = 'Complaint' THEN 1 ELSE 0 END) AS Total_Complaint,
-       CAST(100 * SUM(CASE WHEN Inspection_Type = 'Complaint' THEN 1.0 ELSE 0.0 END)/COUNT(*) AS DECIMAL(5,2))  AS Complaint_Percentage
-FROM [Restaurant_and_Food_Establishment_Inspections_(10_2016 to_1_2024)]
