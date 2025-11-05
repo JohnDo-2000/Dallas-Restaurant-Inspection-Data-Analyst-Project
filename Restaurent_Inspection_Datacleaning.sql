@@ -45,8 +45,7 @@ WHERE row_num > 1
 ALTER TABLE [Restaurant_and_Food_Establishment_Inspections_(10_2016 to_1_2024)]
 DROP COLUMN Inspection_Date,Inspection_Month,Inspection_Year
 
-SELECT *
-FROM [Restaurant_and_Food_Establishment_Inspections_(10_2016 to_1_2024)]
+
 
 
 
